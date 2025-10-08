@@ -1,24 +1,17 @@
 {
-  "name": "monorepo-practice",
+  "name": "team-shiksha-lms",
   "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "build": "turbo run build",
+    "dev:local": "concurrently \"npm run dev --workspace frontend\" \"npm run dev --workspace backend\"",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "build": "turbo run build"
   },
   "devDependencies": {
-    "prettier": "^3.6.2",
-    "turbo": "^2.5.8",
-    "typescript": "5.9.2"
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "packageManager": "npm@10.9.3",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+    "concurrently": "^9.2.1",
+    "turbo": "^2.0.0"
+  }
 }

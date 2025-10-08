@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "projects": {
+    "frontend": {
+      "rootDirectory": "apps/frontend"
+    },
+    "backend": {
+      "rootDirectory": "apps/backend"
+    }
+  },
+  "builds": [
+    { "src": "apps/frontend/package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
+    { "src": "apps/backend/index.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "apps/backend/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "apps/frontend/dist/$1"
+    }
+  ]
+}

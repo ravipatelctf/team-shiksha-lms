@@ -1,0 +1,8 @@
+{
+  "name": "backend",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "build": "echo 'No build step needed for backend'"
+  }
+}
